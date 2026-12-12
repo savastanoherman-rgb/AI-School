@@ -1,12 +1,13 @@
 אתה ממשיך לפתח את "AI מאפס" (באנגלית: AI from Zero), קורס AI אינטראקטיבי לבני 13 ומעלה, בעברית ובאנגלית.
 האתר: https://savastanoherman-rgb.github.io/AI-School/ (GitHub Pages, ריפו AI-School).
-הגרסה הנוכחית: v5.1. 17 כוכבים ב־6 מסלולים ועוד ערוץ מתקדם, 51 שיעורים, 278 שאלות, 7 פרויקטים מודרכים, 12 אתגרי באג.
+הגרסה הנוכחית: v5.2. 18 כוכבים ב־6 מסלולים ועוד ערוץ מתקדם, 54 שיעורים, 294 שאלות, 7 פרויקטים מודרכים, 12 אתגרי באג.
 
 ## מבנה
 - index.html: כל האתר בקובץ אחד, בלי ספריות ובלי שרת. יש בו 3 בלוקי script:
   1. JSON בשם i18nEN: מילון התרגום מעברית לאנגלית, נבנה מתוך i18n/en.json בעזרת tools/build_i18n.py.
-  2. נתונים: TRACKS, META, WHY, EXTRA_Q, DIAG, NEW_CH, PROJECTS, BUGS ועוד. בסוף הבלוק יש "v5.1: content expansion" (כוכב 16, שאלות נוספות, פרויקטים ובאגים), ואחריו trDeep, שמתרגם את הנתונים כשהשפה היא אנגלית.
+  2. נתונים: TRACKS, META, WHY, EXTRA_Q, DIAG, NEW_CH, PROJECTS, BUGS ועוד. בסוף הבלוק יש "v5.1: content expansion" (כוכב 16, שאלות נוספות, פרויקטים ובאגים) ו־"v5.2: Planet Tools" (כוכב 17), ואחריו trDeep, שמתרגם את הנתונים כשהשפה היא אנגלית.
   3. לוגיקה בתוך { 'use strict'; ... }. CH נוצר מ־16 הכוכבים הראשונים ועוד NEW_CH. QB נוצר בעזרת norm().
+- שיעור יכול לכלול demo ('map', 'engines' או 'agent'). mountDemo() בונה את המעבדה. טקסט שנוצר בה בכל שפה מסומן data-noi18n.
 - sw.js, manifest.webmanifest, icons/: PWA ועבודה בלי רשת.
 - docs/: SPEC, CHANGELOG, TODO, TESTS, QUESTIONS, CONTEXT_PROMPT.
 - tests/: בדיקות Playwright. להריץ קודם pip install playwright && playwright install chromium.
@@ -21,7 +22,7 @@
 
 ## לפני כל מסירה
 1. node --check על שני בלוקי ה־script של הקוד.
-2. selfTest() בעברית ובאנגלית (73/73), ו־selfTestAsync() (5/5).
+2. selfTest() בעברית ובאנגלית (74/74), ו־selfTestAsync() (5/5).
 3. tests/*.py: זרימות, כניסה, נייד ברוחב 360 עד 390 בלי גלילה אופקית, וכיסוי אנגלית (רק "עברית" ו"שפה" נשארים בעברית).
 4. לדווח בדיוק מה נבדק ומה לא.
 
