@@ -7,7 +7,7 @@ async def main():
     b=await p.chromium.launch()
     for w in (360,375,390,1280):
       ctx=await b.new_context(viewport={'width':w,'height':800 if w<500 else 900},device_scale_factor=1,is_mobile=w<500,has_touch=w<500)
-      await ctx.add_init_script("try{sessionStorage.setItem('aimeefes_cur','__guest');if(window===top&&location.protocol==='file:'){const s={v:4,name:'נועה',seenTut:1,xp:2600,done:{},quiz:{},cunl:{}};for(let c=0;c<16;c++){s.cunl[c]=1;s.quiz[c]=c<8?90:0;for(let l=0;l<3;l++)s.done[c+'-'+l]=1}if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('aimeefes_v1',JSON.stringify(s))}}}catch(e){}")
+      await ctx.add_init_script("try{sessionStorage.setItem('aimeefes_cur','__guest');if(window===top&&location.protocol==='file:'){const s={v:4,name:'נועה',seenTut:1,xp:2600,done:{},quiz:{},cunl:{}};for(let c=0;c<17;c++){s.cunl[c]=1;s.quiz[c]=c<8?90:0;for(let l=0;l<3;l++)s.done[c+'-'+l]=1}if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('aimeefes_v1',JSON.stringify(s))}}}catch(e){}")
       pg=await ctx.new_page();errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e)))
       pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'ERR_' not in m.text else None)

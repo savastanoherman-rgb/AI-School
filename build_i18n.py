@@ -3,7 +3,7 @@
 import json, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 en = json.loads((root / 'i18n' / 'en.json').read_text(encoding='utf-8'))
-js = json.dumps(en, ensure_ascii=False).replace('</', '<\\/')
+js = json.dumps(en, ensure_ascii=False).replace('<', '\\u003c')
 p = root / 'index.html'
 s = p.read_text(encoding='utf-8')
 s, n = re.subn(r'<script type="application/json" id="i18nEN">.*?</script>',
