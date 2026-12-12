@@ -1,4 +1,4 @@
-# SPEC – AI מאפס v4
+# SPEC – AI מאפס v5
 
 ## מטרה וקהל
 קורס AI למתחילים מגיל 13, בעברית ומימין לשמאל. הקורס מתמקד ב־Claude ומזכיר גם מנועים אחרים.
@@ -58,3 +58,9 @@
 
 ## בדיקות
 ראו `TESTS.md`. מריצים `selfTest()` ו־`selfTestAsync()` בקונסול.
+
+## תוספות v5
+- **משתמשים:** `aimeefes_users` = {users:[{u,s,h,c}], last, rem}. ההתקדמות של כל משתמש נשמרת ב־`aimeefes_v1:u:<user>`, והאורח נשאר ב־`aimeefes_v1`. ההפעלה הנוכחית נשמרת ב־sessionStorage `aimeefes_cur`. הסיסמה נשמרת כ־SHA-256(salt:user:pass), ואם אין crypto.subtle יש גיבוי FNV. אין שרת.
+- **שפה:** `aimeefes_lang` (he/en). המילון `i18nEN` מוטמע בדף. `tx()` מתרגם קודם התאמה מלאה ואחר כך מקטעים. בטעינה `trDeep` מתרגם את הנתונים, ו־MutationObserver מתרגם את ה־DOM. המעבר בין שפות טוען את הדף מחדש.
+- **מפגשים:** `S.sess` [התחלה, סוף, דקות] עד 80 מפגשים, `S.cs` המפגש הנוכחי (נגמר אחרי 5 דקות בלי פעילות), `S.last` {h,t} נקודת עצירה. `S.set.brk` הפסקה (0/20/25/30/45), `S.set.eng` העוזר שנבחר.
+- **PWA:** `manifest.webmanifest`, `icons/`, ו־`sw.js` (network-first עם מטמון). בתוך iframe אין Service Worker.

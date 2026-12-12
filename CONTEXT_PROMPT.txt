@@ -15,3 +15,5 @@
 - סגנון כתיבה בעברית: משפטים קצרים, פנייה ברבים ("לחצו", "נסו"), בלי מקפים ארוכים, טון חם.
 
 מסמכים: docs/SPEC.md (אפיון), docs/CHANGELOG.md, docs/TODO.md (המשימות הבאות), docs/TESTS.md (מה נבדק ומה לא), docs/QUESTIONS.md (כל השאלות).
+
+v5: עמודת צד (buildSide/renderSide), כניסה מקומית (showGate, PROF, CUR, K לכל משתמש), אנגלית (EN, tx, trDeep, trTree, i18n/en.json + tools/build_i18n.py; כל מחרוזת עברית חדשה צריכה תרגום), מפגשים ונקודת עצירה (sessTick, paceStats, setLast, renderResume), הפסקות (breakAlert/startBreak), עוזרים (ENGINES, engRow), התקנה (renderInstall, manifest, sw.js). טסטים: tests/*.py.

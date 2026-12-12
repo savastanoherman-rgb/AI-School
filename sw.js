@@ -1,10 +1,10 @@
-// AI מאפס – Service Worker אופציונלי ל־GitHub Pages.
-// מאפשר עבודה בסיסית בלי רשת ופתיחת האתר בלחיצה על התראה.
+// AI מאפס – Service Worker ל־GitHub Pages (התקנה כאפליקציה ועבודה בלי רשת).
+// מאפשר עבודה בסיסית בלי רשת, התקנה כאפליקציה, ופתיחת האתר בלחיצה על התראה.
 // התראות בשעה קבועה כשהאתר סגור דורשות שרת Push, ולכן הקובץ הזה לא מבטיח אותן.
-const CACHE = 'ai-mefes-v4';
+const CACHE = 'ai-mefes-v5';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'])).catch(() => {}));
   self.skipWaiting();
 });
 
