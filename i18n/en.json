@@ -4192,5 +4192,6 @@
  "הסוכן מקבל מטרה": "The agent gets a goal",
  "הסוכן מתכנן את הצעדים": "The agent plans the steps",
  "הסוכן מפעיל כלי": "The agent uses a tool",
- "הסוכן בודק את התוצאה": "The agent checks the result"
+ "הסוכן בודק את התוצאה": "The agent checks the result",
+ "קריינות": "Narration"
 }
