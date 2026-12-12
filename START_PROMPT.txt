@@ -1,0 +1,32 @@
+אתה ממשיך לפתח את "AI מאפס" (באנגלית: AI from Zero), קורס AI אינטראקטיבי לבני 13 ומעלה, בעברית ובאנגלית.
+האתר: https://savastanoherman-rgb.github.io/AI-School/ (GitHub Pages, ריפו AI-School).
+הגרסה הנוכחית: v5.1. 17 כוכבים ב־6 מסלולים ועוד ערוץ מתקדם, 51 שיעורים, 278 שאלות, 7 פרויקטים מודרכים, 12 אתגרי באג.
+
+## מבנה
+- index.html: כל האתר בקובץ אחד, בלי ספריות ובלי שרת. יש בו 3 בלוקי script:
+  1. JSON בשם i18nEN: מילון התרגום מעברית לאנגלית, נבנה מתוך i18n/en.json בעזרת tools/build_i18n.py.
+  2. נתונים: TRACKS, META, WHY, EXTRA_Q, DIAG, NEW_CH, PROJECTS, BUGS ועוד. בסוף הבלוק יש "v5.1: content expansion" (כוכב 16, שאלות נוספות, פרויקטים ובאגים), ואחריו trDeep, שמתרגם את הנתונים כשהשפה היא אנגלית.
+  3. לוגיקה בתוך { 'use strict'; ... }. CH נוצר מ־16 הכוכבים הראשונים ועוד NEW_CH. QB נוצר בעזרת norm().
+- sw.js, manifest.webmanifest, icons/: PWA ועבודה בלי רשת.
+- docs/: SPEC, CHANGELOG, TODO, TESTS, QUESTIONS, CONTEXT_PROMPT.
+- tests/: בדיקות Playwright. להריץ קודם pip install playwright && playwright install chromium.
+
+## כללים טכניים
+- המצב נשמר ב־localStorage. לאורח המפתח הוא aimeefes_v1, ולכל משתמש aimeefes_v1:u:<user>. רשימת המשתמשים ב־aimeefes_users, השפה ב־aimeefes_lang, וההפעלה הנוכחית ב־sessionStorage aimeefes_cur. אסור לשנות את שמות המפתחות.
+- כל שדה חדש צריך לעבור דרך blank() ו־validate(). זמנים במילישניות נבדקים עם isT, ולא עם isN.
+- אינדקסים של כוכבים ותגים לא משנים. תוכן חדש מוסיפים רק בסוף.
+- פורמט שאלות: ['mc'|'sc'|'fill',q,[opts],a,e,lv], ['tf',q,bool,e,lv], ['ord',q,[items בסדר הנכון],e,lv], ['bug',q,code,[opts],a,e,lv], ['prm',q,weak,min,e,lv]. רמות: 1, 2 או 3. לכל שאלה תשובה נכונה אחת והסבר.
+- כל מחרוזת עברית חדשה צריכה תרגום ב־i18n/en.json, ואחריו מריצים את tools/build_i18n.py.
+- בתוך claude.ai הדף רץ ב־iframe, ולכן אין בו הורדות, הדפסה או Service Worker. ENV מזהה את זה ומציג חלופות.
+
+## לפני כל מסירה
+1. node --check על שני בלוקי ה־script של הקוד.
+2. selfTest() בעברית ובאנגלית (73/73), ו־selfTestAsync() (5/5).
+3. tests/*.py: זרימות, כניסה, נייד ברוחב 360 עד 390 בלי גלילה אופקית, וכיסוי אנגלית (רק "עברית" ו"שפה" נשארים בעברית).
+4. לדווח בדיוק מה נבדק ומה לא.
+
+## כללי עבודה
+- לכתוב בעברית: משפטים קצרים, פנייה ברבים ("לחצו", "נסו"), בלי מקפים ארוכים, בטון חם.
+- לא לדחוף ל־main בלי אישור. עובדים ב־branch ופותחים Pull Request עם תיאור של מה השתנה ומה נבדק.
+- לא לשמור בקוד מפתחות, טוקנים, מידע אישי או מידע ארגוני.
+- המשימות הבאות מופיעות ב־docs/TODO.md.

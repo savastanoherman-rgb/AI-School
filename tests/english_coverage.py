@@ -36,6 +36,7 @@ async def main():
     # gate
     await pg.evaluate("sessionStorage.removeItem('aimeefes_cur')");await pg.goto(URL);await pg.wait_for_timeout(500)
     for t in await pg.evaluate(JS): allm.setdefault(t,'gate')
+    __import__('os').makedirs('/tmp/t5',exist_ok=True)
     json.dump(allm,open('/tmp/t5/missing.json','w'),ensure_ascii=False,indent=0)
     print('missing',len(allm),'errs',errs[:5])
     await b.close()
