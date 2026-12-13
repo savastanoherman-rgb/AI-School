@@ -65,6 +65,11 @@
 - **מפגשים:** `S.sess` [התחלה, סוף, דקות] עד 80 מפגשים, `S.cs` המפגש הנוכחי (נגמר אחרי 5 דקות בלי פעילות), `S.last` {h,t} נקודת עצירה. `S.set.brk` הפסקה (0/20/25/30/45), `S.set.eng` העוזר שנבחר.
 - **PWA:** `manifest.webmanifest`, `icons/`, ו־`sw.js` (network-first עם מטמון). בתוך iframe אין Service Worker.
 
+## תוספות v5.3.1 (דף הבית)
+- מבנה: hero קומפקטי, `#missionBox` (עם `#contBtn`), `#todayStrip`, `#exploreBox` (אריחים), ו־`<details id="dashMore">` שמכיל את `#dailyBox`, `#ringBox`, `#week`, `#nowBox` ו־`#miniProg`.
+- `#resumeBox` ו־`#nextBox` נשארו מוסתרים, כדי שהקוד הקיים ימשיך לעבוד. `#dayNotice` לא מוצג כשיש `#todayStrip`.
+- `renderMission()`, `renderToday()`, `openDash(sel)` פותחת את לוח הבקרה וגוללת לכרטיס.
+
 ## תוספות v5.3
 - **כוכב הרובוטים** (אינדקס 18, מסלול ה׳): 3 שיעורים ו־15 שאלות, בבלוק "v5.3: Planet Robots".
 - **מעבדות:** `DEMO2` בסקריפט הלוגיקה (learn, tokens, prompt, bias, fit, rl, cards). שדה `demo` יכול לקבל פרמטר (`learn:fruit`). `DEMO_ADD` מוסיף מעבדות לשיעורים 0-1, 0-2, 2-0, 4-2, 9-1. ציורי Canvas משתמשים ב־`cbg()` לצבע רקע לפי ערכת הנושא.
