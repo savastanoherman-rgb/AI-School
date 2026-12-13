@@ -1640,12 +1640,12 @@ const BADGES=[
 
 /* ===== ui helpers ===== */
 function bitSVG(sk,lv,mood,sz){const c=(SKINS[sk]||SKINS[0])[1];const e=mood==='wow'?5:4;
- const mouth=mood==='wow'?'<circle cx="30" cy="41" r="2.6" fill="#5ff2e6"/>':mood==='think'?'<path d="M26 41h8" stroke="#5ff2e6" stroke-width="2.4" stroke-linecap="round"/>':'<path d="M25 39q5 4.5 10 0" stroke="#5ff2e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+ const mouth=mood==='wow'?'<circle cx="30" cy="41.5" r="2.8" fill="#5ef2e0"/>':mood==='think'?'<path d="M25.5 41.5h9" stroke="#5ef2e0" stroke-width="2.8" stroke-linecap="round"/>':'<path d="M24.5 39.5q5.5 5 11 0" stroke="#5ef2e0" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
  let x='';if(lv>=3)x+='<rect x="1" y="25" width="7" height="18" rx="3" fill="#ff7a5c"/><rect x="52" y="25" width="7" height="18" rx="3" fill="#ff7a5c"/>';
  if(lv>=5)x+='<ellipse cx="30" cy="6" rx="15" ry="4" fill="none" stroke="#ffc83d" stroke-width="2"/>';
- const ant=lv>=1?`<rect x="28" y="6" width="4" height="9" rx="2" fill="#ffc83d"/><circle cx="30" cy="6" r="${lv>=4?5:3.5}" fill="#ffc83d"/>`:'<rect x="28" y="8" width="4" height="7" rx="2" fill="#9aa0c8"/>';
+ const ant=lv>=1?`<rect x="28" y="6" width="4" height="9" rx="2" fill="#ffc83d"/><circle cx="30" cy="6" r="${lv>=4?5:3.5}" fill="#ffc83d"/><circle cx="${lv>=4?28.4:28.9}" cy="${lv>=4?4.4:4.9}" r="${lv>=4?1.5:1.1}" fill="#fff" opacity=".75"/>`:'<rect x="28" y="8" width="4" height="7" rx="2" fill="#9aa0c8"/>';
  const crown=lv>=6?'<path d="M20 15l4-6 6 5 6-5 4 6z" fill="#ffc83d"/>':'';const visor=lv>=2?'<rect x="13" y="25" width="34" height="4" rx="2" fill="#38d3dc" opacity=".55"/>':'';
- return `<svg width="${sz}" height="${sz}" viewBox="0 0 60 60" aria-hidden="true">${x}${ant}${crown}<rect x="7" y="14" width="46" height="40" rx="16" fill="${c}"/><rect x="12" y="21" width="36" height="26" rx="11" fill="#141233"/>${visor}<circle cx="23" cy="33" r="${e}" fill="#5ff2e6"/><circle cx="37" cy="33" r="${e}" fill="#5ff2e6"/>${mouth}</svg>`}
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 60 60" aria-hidden="true">${x}${ant}${crown}<rect x="7" y="14" width="46" height="40" rx="16" fill="${c}" stroke="#141233" stroke-opacity=".16" stroke-width="1.2"/><rect x="14" y="16.6" width="13" height="2.8" rx="1.4" fill="#fff" opacity=".4"/><rect x="12" y="21" width="36" height="26" rx="11" fill="#1d1838"/>${visor}<circle cx="23" cy="33" r="${e}" fill="#5ef2e0"/><circle cx="37" cy="33" r="${e}" fill="#5ef2e0"/><circle cx="24.4" cy="31.5" r="1.35" fill="#fff"/><circle cx="38.4" cy="31.5" r="1.35" fill="#fff"/><circle cx="17.3" cy="40.6" r="2.1" fill="#ff8ec0" opacity=".85"/><circle cx="42.7" cy="40.6" r="2.1" fill="#ff8ec0" opacity=".85"/>${mouth}</svg>`}
 function avatar(i,sz,mood){return bitSVG(i,rank(S.xp),mood||'happy',sz)}
 function toast(t,mood){const d=document.createElement('div');d.innerHTML=avatar(S.av,30,mood);const s=document.createElement('span');s.textContent=t;d.appendChild(s);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3000)}
 const motionOff=()=>!S.set.anim||matchMedia('(prefers-reduced-motion:reduce)').matches;
